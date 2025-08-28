@@ -362,6 +362,81 @@ textarea {
     border-color: #f87171;
 }
 
+/* Charts section styles */
+.charts-section {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.charts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.charts-header h3 {
+    margin: 0;
+    color: #1a202c;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.charts-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.chart-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.chart-card h4 {
+    margin: 0 0 1rem 0;
+    color: #2d3748;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+    width: 100% !important;
+    height: auto !important;
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        min-width: 300px;
+    }
+
+    .charts-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Success message styles */
 .success-message {
     position: fixed;
     top: 0;
@@ -487,4 +562,4 @@ input:invalid, textarea:invalid {
     color: #ef4444;
     font-size: 0.875rem;
     margin-top: 4px;
-} 
+}

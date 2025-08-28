@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- SheetJS library for Excel file handling (for initial import) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Chart.js library for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="container">
@@ -39,7 +41,36 @@
                 </div>
                 <div id="dataStatus" class="data-status"></div>
             </div>
-            
+
+            <!-- Charts Dashboard Section -->
+            <div class="charts-section">
+                <div class="charts-header">
+                    <h3>📊 Analytics Dashboard</h3>
+                    <p>Visual analytics and performance insights</p>
+                    <button type="button" id="refreshChartsBtn" class="btn btn-secondary">
+                        🔄 Refresh Charts
+                    </button>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4>BDM Performance Overview</h4>
+                        <canvas id="bdmChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Recruiter Workload Distribution</h4>
+                        <canvas id="recruiterChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Turnaround Time Analysis</h4>
+                        <canvas id="turnaroundChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>CVs Shared vs Positions</h4>
+                        <canvas id="cvsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
             <form id="recruitmentForm" class="form">
                 <div class="form-grid">
                     <div class="form-group">
@@ -256,4 +287,4 @@
     
     <script src="script.js"></script>
 </body>
-</html> 
+</html>

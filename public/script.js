@@ -212,6 +212,226 @@ class RecruitmentDataManager {
 // Global data manager instance
 let dataManager;
 
+// Charts management
+class ChartsManager {
+    constructor() {
+        this.charts = {};
+        this.colors = {
+            primary: '#4F46E5',
+            secondary: '#06B6D4',
+            success: '#10B981',
+            warning: '#F59E0B',
+            danger: '#EF4444',
+            info: '#8B5CF6',
+            light: '#F3F4F6',
+            dark: '#374151'
+        };
+    }
+
+    async loadCharts() {
+        try {
+            await Promise.all([
+                this.loadBDMChart(),
+                this.loadRecruiterChart(),
+                this.loadTurnaroundChart(),
+                this.loadCVsChart()
+            ]);
+        } catch (error) {
+            console.error('Error loading charts:', error);
+        }
+    }
+
+    async loadBDMChart() {
+        try {
+            const response = await fetch('/api/bdm-stats');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('bdmChart').getContext('2d');
+            
+            if (this.charts.bdm) {
+                this.charts.bdm.destroy();
+            }
+
+            this.charts.bdm = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(item => item.bdm),
+                    datasets: [{
+                        label: 'Total Positions',
+                        data: data.map(item => item.total_positions),
+                        backgroundColor: this.colors.primary,
+                        borderRadius: 4
+                    }, {
+                        label: 'CVs Shared',
+                        data: data.map(item => item.cvs_shared),
+                        backgroundColor: this.colors.success,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            console.error('Error loading BDM chart:', error);
+        }
+    }
+
+    async loadRecruiterChart() {
+        try {
+            const response = await fetch('/api/recruiter-workload');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('recruiterChart').getContext('2d');
+            
+            if (this.charts.recruiter) {
+                this.charts.recruiter.destroy();
+            }
+
+            this.charts.recruiter = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(item => item.recruiter),
+                    datasets: [{
+                        data: data.map(item => item.total_positions),
+                        backgroundColor: [
+                            this.colors.primary,
+                            this.colors.success,
+                            this.colors.warning,
+                            this.colors.info,
+                            this.colors.secondary
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            console.error('Error loading recruiter chart:', error);
+        }
+    }
+
+    async loadTurnaroundChart() {
+        try {
+            const response = await fetch('/api/turnaround-time');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('turnaroundChart').getContext('2d');
+            
+            if (this.charts.turnaround) {
+                this.charts.turnaround.destroy();
+            }
+
+            this.charts.turnaround = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.map(item => item.bdm),
+                    datasets: [{
+                        label: 'Average Turnaround Days',
+                        data: data.map(item => item.avg_turnaround_days || 0),
+                        borderColor: this.colors.warning,
+                        backgroundColor: this.colors.warning + '20',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Days'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            console.error('Error loading turnaround chart:', error);
+        }
+    }
+
+    async loadCVsChart() {
+        try {
+            const response = await fetch('/api/resumes-by-recruiter');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('cvsChart').getContext('2d');
+            
+            if (this.charts.cvs) {
+                this.charts.cvs.destroy();
+            }
+
+            this.charts.cvs = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(item => item.recruiter),
+                    datasets: [{
+                        label: 'Total CVs',
+                        data: data.map(item => item.total_cvs),
+                        backgroundColor: this.colors.secondary,
+                        borderRadius: 4
+                    }, {
+                        label: 'Positions',
+                        data: data.map(item => item.total_positions),
+                        backgroundColor: this.colors.info,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            console.error('Error loading CVs chart:', error);
+        }
+    }
+
+    refreshCharts() {
+        this.loadCharts();
+    }
+}
+
+// Global charts manager
+let chartsManager;
+
 // Form handling and data management
 document.addEventListener('DOMContentLoaded', async function() {
     const form = document.getElementById('recruitmentForm');
@@ -221,15 +441,25 @@ document.addEventListener('DOMContentLoaded', async function() {
     const exportBtn = document.getElementById('exportBtn');
     const viewDataBtn = document.getElementById('viewDataBtn');
     const clearDataBtn = document.getElementById('clearDataBtn');
+    const refreshChartsBtn = document.getElementById('refreshChartsBtn');
     const dataStatus = document.getElementById('dataStatus');
 
     // Initialize data manager
     dataManager = new RecruitmentDataManager();
     
+    // Initialize charts manager
+    chartsManager = new ChartsManager();
+    
     // Wait for database to be initialized
     try {
         await dataManager.initPromise;
         console.log('Database ready');
+        
+        // Load charts after database is ready
+        setTimeout(() => {
+            chartsManager.loadCharts();
+        }, 1000);
+        
     } catch (error) {
         console.error('Failed to initialize database:', error);
         showDataStatus('❌ Failed to initialize database', 'error');
@@ -305,10 +535,20 @@ document.addEventListener('DOMContentLoaded', async function() {
                 await dataManager.clearAllData();
                 showDataStatus('✅ All data cleared successfully', 'success');
                 updateDataCount();
+                chartsManager.refreshCharts();
             } catch (error) {
                 showDataStatus(`❌ Error clearing data: ${error.message}`, 'error');
             }
         }
+    });
+
+    // Refresh charts
+    refreshChartsBtn.addEventListener('click', function() {
+        showDataStatus('🔄 Refreshing charts...', 'info');
+        chartsManager.refreshCharts();
+        setTimeout(() => {
+            showDataStatus('✅ Charts refreshed', 'success');
+        }, 1000);
     });
 
     // Clear form functionality
@@ -357,6 +597,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             showSuccessMessage();
             showDataStatus('✅ Data saved successfully', 'success');
             updateDataCount();
+            chartsManager.refreshCharts();
 
             form.reset();
             daysField.value = '';
