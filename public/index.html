@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Data Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- SheetJS library for Excel file handling (for initial import) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Recruitment Data Entry</h1>
+                <p>Enter recruitment information for tracking and management</p>
+            </div>
+            
+            <!-- Data Management Section -->
+            <div class="data-management-section">
+                <div class="management-info">
+                    <h3>📊 Data Management</h3>
+                    <p>Manage your recruitment data locally with optional Excel import/export</p>
+                </div>
+                <div class="management-actions">
+                    <button type="button" id="importBtn" class="btn btn-secondary">
+                        📁 Import Excel Data
+                    </button>
+                    <button type="button" id="exportBtn" class="btn btn-secondary">
+                        📤 Export to Excel
+                    </button>
+                    <button type="button" id="viewDataBtn" class="btn btn-secondary">
+                        👁️ View All Data
+                    </button>
+                    <button type="button" id="clearDataBtn" class="btn btn-danger">
+                        🗑️ Clear All Data
+                    </button>
+                </div>
+                <div id="dataStatus" class="data-status"></div>
+            </div>
+            
+            <form id="recruitmentForm" class="form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="recruiter">Recruiter *</label>
+                        <select id="recruiter" name="recruiter" required>
+                            <option value="">Select a recruiter</option>
+                            <option value="Omar">Omar</option>
+                            <option value="Zohaib">Zohaib</option>
+                            <option value="Shahbaz">Shahbaz</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bdm">BDM *</label>
+                        <select id="bdm" name="bdm" required>
+                            <option value="">Select a BDM</option>
+                            <option value="Nauman Shabbir">Nauman Shabbir</option>
+                            <option value="Fadi">Fadi</option>
+                            <option value="Adil Saleem">Adil Saleem</option>
+                            <option value="Saim">Saim</option>
+                            <option value="Onela">Onela</option>
+                            <option value="Kiran">Kiran</option>
+                            <option value="Waqas">Waqas</option>
+                            <option value="Ammar">Ammar</option>
+                            <option value="Sohail Ch">Sohail Ch</option>
+                            <option value="Unique Recuiter">Unique Recuiter</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientName">Client Name *</label>
+                        <select id="clientName" name="clientName" required>
+                            <option value="">Select a client</option>
+                            <option value="Adnoc-Oprations">Adnoc-Oprations</option>
+                            <option value="ANB">ANB</option>
+                            <option value="BRAZAN - QATAR">BRAZAN - QATAR</option>
+                            <option value="CDA Dubai">CDA Dubai</option>
+                            <option value="CISCO">CISCO</option>
+                            <option value="Crayon">Crayon</option>
+                            <option value="DU">DU</option>
+                            <option value="Du Dubai">Du Dubai</option>
+                            <option value="Dubai-onsite">Dubai-onsite</option>
+                            <option value="Etisalat-NEC">Etisalat-NEC</option>
+                            <option value="Evam&Saanga">Evam&Saanga</option>
+                            <option value="External - KSA">External - KSA</option>
+                            <option value="External - UAE">External - UAE</option>
+                            <option value="FLINT International">FLINT International</option>
+                            <option value="GBM">GBM</option>
+                            <option value="GBM Kuwait">GBM Kuwait</option>
+                            <option value="Insight">Insight</option>
+                            <option value="Internal">Internal</option>
+                            <option value="IS">IS</option>
+                            <option value="MAG">MAG</option>
+                            <option value="MT">MT</option>
+                            <option value="MT-KSA">MT-KSA</option>
+                            <option value="Nokia KSA">Nokia KSA</option>
+                            <option value="Rakaz">Rakaz</option>
+                            <option value="Riyadh Bank">Riyadh Bank</option>
+                            <option value="Sailpoint">Sailpoint</option>
+                            <option value="Sharjah Airport">Sharjah Airport</option>
+                            <option value="Solutions Plus">Solutions Plus</option>
+                            <option value="STC">STC</option>
+                            <option value="STC Kuwait">STC Kuwait</option>
+                            <option value="Systems">Systems</option>
+                            <option value="Systems  - UAE">Systems  - UAE</option>
+                            <option value="Systems- India">Systems- India</option>
+                            <option value="Unique">Unique</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="positionName">Position Name *</label>
+                        <select id="positionName" name="positionName" required>
+                            <option value="">Select a position</option>
+                            <option value="Senior Consultant">Senior Consultant</option>
+                            <option value="SOC Manager">SOC Manager</option>
+                            <option value="Redhat Openshift Engineer">Redhat Openshift Engineer</option>
+                            <option value="AWS Solution Architect">AWS Solution Architect</option>
+                            <option value="Power BI">Power BI</option>
+                            <option value="Multiple Positions">Multiple Positions</option>
+                            <option value="Data Modeler">Data Modeler</option>
+                            <option value="BDM">BDM</option>
+                            <option value="Customer Delivery Engineering Technical Leader">Customer Delivery Engineering Technical Leader</option>
+                            <option value="Consulting Engineer">Consulting Engineer</option>
+                            <option value="Network Lead">Network Lead</option>
+                            <option value="M365 Engineer">M365 Engineer</option>
+                            <option value="IT Security Engineer & IT Security Architect">IT Security Engineer & IT Security Architect</option>
+                            <option value="Sailpoint Engineer">Sailpoint Engineer</option>
+                            <option value="SOC L1">SOC L1</option>
+                            <option value="SOC L2">SOC L2</option>
+                            <option value="SOC L3">SOC L3</option>
+                            <option value="SOC L1/L2">SOC L1/L2</option>
+                            <option value="Cyber Security Consultant">Cyber Security Consultant</option>
+                            <option value="Threat Intelligence and Hunting Analyst">Threat Intelligence and Hunting Analyst</option>
+                            <option value="Infra Linux Engineer">Infra Linux Engineer</option>
+                            <option value="Specialist/5G – Industry Solution Architecture">Specialist/5G – Industry Solution Architecture</option>
+                            <option value="Expert / Senior Solution Architect -TIBCO">Expert / Senior Solution Architect -TIBCO</option>
+                            <option value="Business Continuety and Disaster Recovery-Remote">Business Continuety and Disaster Recovery-Remote</option>
+                            <option value="Backup & Storage">Backup & Storage</option>
+                            <option value="Vulnerability Management Specialist-KSA">Vulnerability Management Specialist-KSA</option>
+                            <option value="IBM-Guardium Engineer-KSA">IBM-Guardium Engineer-KSA</option>
+                            <option value="IAM Architect">IAM Architect</option>
+                            <option value="Senior CRM Support Specialist">Senior CRM Support Specialist</option>
+                            <option value="Senior CRM Developer">Senior CRM Developer</option>
+                            <option value="Cyber Security Head">Cyber Security Head</option>
+                            <option value="Business Continuity Expert">Business Continuity Expert</option>
+                            <option value="Product Industry Specialist - Industries (manufacturing)">Product Industry Specialist - Industries (manufacturing)</option>
+                            <option value="Product Industry Specialist - Transport (SME)">Product Industry Specialist - Transport (SME)</option>
+                            <option value="Product Industry Specialist -Health, Agriculture (SME)">Product Industry Specialist -Health, Agriculture (SME)</option>
+                            <option value="Project Coordinator KSA">Project Coordinator KSA</option>
+                            <option value="Security Consultant">Security Consultant</option>
+                            <option value="Network Engineer">Network Engineer</option>
+                            <option value="Agentic AI Solution Architect">Agentic AI Solution Architect</option>
+                            <option value="DevOps Engineer">DevOps Engineer</option>
+                            <option value="Full Stack Developer">Full Stack Developer</option>
+                            <option value="UI UX Designer">UI UX Designer</option>
+                            <option value="Clould Operations/Network Engineer">Clould Operations/Network Engineer</option>
+                            <option value="Soultion Architect">Soultion Architect</option>
+                            <option value="Service Delievery Associate KSA">Service Delievery Associate KSA</option>
+                            <option value="Service Delievery Associate UAE">Service Delievery Associate UAE</option>
+                            <option value="Devops">Devops</option>
+                            <option value="Cybersecurity Governance Engineer">Cybersecurity Governance Engineer</option>
+                            <option value="Cybersecurity Assurance Engineer">Cybersecurity Assurance Engineer</option>
+                            <option value="Cybersecurity Compliance & Risk Engineer">Cybersecurity Compliance & Risk Engineer</option>
+                            <option value="GRC Consultant">GRC Consultant</option>
+                            <option value="SEIM Admin">SEIM Admin</option>
+                            <option value="Database">Database</option>
+                            <option value="Data Engineer">Data Engineer</option>
+                            <option value="Apigee Developer">Apigee Developer</option>
+                            <option value="Data Analyst">Data Analyst</option>
+                            <option value="Salesforce Functional Expert">Salesforce Functional Expert</option>
+                            <option value="Technical Expert">Technical Expert</option>
+                            <option value="Salesforce Field Services Expert">Salesforce Field Services Expert</option>
+                            <option value="Unique">Unique</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="noOfPosition">No Of Position *</label>
+                        <input type="number" id="noOfPosition" name="noOfPosition" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="requisitionLoggedDate">Requisition Logged Date *</label>
+                        <input type="date" id="requisitionLoggedDate" name="requisitionLoggedDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvsSharedDate">CVs Shared Date</label>
+                        <input type="date" id="cvsSharedDate" name="cvsSharedDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="numberOfCVs">Number Of CVs</label>
+                        <input type="number" id="numberOfCVs" name="numberOfCVs" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="positionOnHoldDate">Position On Hold Date</label>
+                        <input type="date" id="positionOnHoldDate" name="positionOnHoldDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="days">Days</label>
+                        <input type="number" id="days" name="days" min="0">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="remarks">Remarks</label>
+                        <textarea id="remarks" name="remarks" rows="3" placeholder="Enter any additional remarks or notes..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" id="clearBtn" class="btn btn-secondary">Clear Form</button>
+                    <button type="submit" class="btn btn-primary">Submit Data</button>
+                </div>
+            </form>
+            
+            <div id="successMessage" class="success-message" style="display: none;">
+                <div class="success-content">
+                    <svg class="success-icon" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    <h3>Data Submitted Successfully!</h3>
+                    <p>Your recruitment data has been saved to the local database.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Data View Modal -->
+    <div id="dataModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 Recruitment Data</h3>
+                <button class="close-btn" onclick="closeDataModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="data-controls">
+                    <input type="text" id="searchInput" placeholder="Search records..." class="search-input">
+                    <select id="filterField" class="filter-select">
+                        <option value="">All Fields</option>
+                        <option value="recruiter">Recruiter</option>
+                        <option value="bdm">BDM</option>
+                        <option value="clientName">Client Name</option>
+                        <option value="positionName">Position Name</option>
+                    </select>
+                </div>
+                <div id="dataTable" class="data-table"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
